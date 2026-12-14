@@ -1,5 +1,6 @@
 // Shared by every page: live stats from the game server, number formatting, copy buttons.
-const STATS_BASE = "https://toxiccloud.tailefa83e.ts.net:8443/rust-map-7b74ae51b316/";
+// Pushed every 2 min by stats-push.sh to the repo's stats branch; works on any network (the ts.net address is private on Tailscale PCs).
+const STATS_BASE = "https://raw.githubusercontent.com/CalvinPlayZ9833/toxicrustservers/stats/";
 const CONNECT = "client.connect 107.4.173.78:28015";
 const COLS = ["elo", "k", "d", "hs", "hits", "shots", "farm", "rockets", "c4", "chat", "pt"];
 

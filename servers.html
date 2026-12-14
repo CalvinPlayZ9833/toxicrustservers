@@ -6,7 +6,7 @@
 <title>Servers | Toxic Servers</title>
 <meta name="description" content="Live population, map and wipe times for Toxic Servers Rust servers.">
 <link rel="icon" href="img/icon.png">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body class="page">
 
@@ -28,7 +28,7 @@
 
 <footer><p>Toxic Servers &middot; toxicrustservers.com</p><p class="dim">Not affiliated with or endorsed by Facepunch Studios.</p></footer>
 
-<script src="common.js?v=3"></script>
+<script src="common.js?v=6"></script>
 <script>
 // One card per server. Live numbers come from that server's stats file; add more servers here.
 const SERVERS = [
@@ -36,7 +36,7 @@ const SERVERS = [
 ];
 
 function card(sv, s, err) {
-  const on = s && Date.now() / 1000 - s.updated < 300;
+  const on = s && Date.now() / 1000 - s.updated < 900;
   const pct = s ? Math.min(100, 100 * s.server.players / Math.max(1, s.server.max)) : 0;
   const next = s && s.server.nextWipe ? new Date(s.server.nextWipe) : null;
   return `<article class="srv">
