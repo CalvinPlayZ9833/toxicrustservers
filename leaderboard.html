@@ -91,7 +91,7 @@ function players() {
   const q = $("search").value.trim().toLowerCase();
   const rows = S.players.map(p => ({ ...p, s: p[period] }))
     .filter(p => p.s.pt || p.s.k || p.s.d)
-    .sort((a, b) => val(b.s, sortBy) - val(a.s, sortBy) || b.s.k - a.s.k);
+    .sort((a, b) => val(b.s, sortBy) - val(a.s, sortBy) || b.s.k - a.s.k || b.s.pt - a.s.pt);
   const top = rows.slice(0, 3);
   const order = [1, 0, 2].filter(i => top[i]);
   $("podium").innerHTML = rows.length ? order.map(i => `<div class="pod p${i + 1}">
