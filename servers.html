@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Servers | Toxic Servers</title>
+<meta name="description" content="Live population, map and wipe times for Toxic Servers Rust servers.">
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="page">
+
+<header class="top">
+  <a class="brand" href="index.html">TOXIC <span>SERVERS</span></a>
+  <nav>
+    <a href="index.html">Home</a><a href="servers.html" class="on">Servers</a><a href="leaderboard.html">Leaderboard</a><a href="link.html">Link</a><a href="store.html">Store</a>
+    <a class="nav-cta" href="https://discord.gg/xGaXFRza99" target="_blank" rel="noopener">Discord</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <div class="page-head">
+    <h1>Servers</h1>
+    <p class="live"><i id="dot"></i>Live population, map and wipe schedule. <span id="updated" class="dim">Loading…</span></p>
+  </div>
+  <div class="srv-grid" id="grid"></div>
+</main>
+
+<footer><p>Toxic Servers &middot; toxicrustservers.com</p><p class="dim">Not affiliated with or endorsed by Facepunch Studios.</p></footer>
+
+<script src="common.js"></script>
+<script>
+// One card per server. Live numbers come from that server's stats file; add more servers here.
+const SERVERS = [
+  { name: "2X Quad One Grid", region: "US", tags: ["2X", "Max 4", "Weekly BP wipe"], connect: CONNECT, statsBase: STATS_BASE, board: "leaderboard.html" }
+];
+
+function card(sv, s, err) {
+  const on = s && Date.now() / 1000 - s.updated < 300;
+  const pct = s ? Math.min(100, 100 * s.server.players / Math.max(1, s.server.max)) : 0;
+  const next = s && s.server.nextWipe ? new Date(s.server.nextWipe) : null;
+  return `<article class="srv">
+    <div class="srv-top">
+      <div><h2>${esc(sv.name)}</h2><span class="flag">${esc(sv.region)}</span>${sv.tags.map(t => `<span class="chip">${esc(t)}</span>`).join("")}</div>
+      <span class="pill ${on ? "ok" : err ? "bad" : ""}">${on ? "Online" : err ? "Offline" : "Status unknown"}</span>
+    </div>
+    ${s ? `
+    <div class="pop"><b>${s.server.players}</b><span>/ ${s.server.max} players${s.server.queued ? ` &middot; ${s.server.queued} queued` : ""}</span></div>
+    <div class="bar"><i style="width:${pct}%"></i></div>
+    <dl class="srv-facts">
+      <div><dt>Map</dt><dd>${esc((s.server.map || "").replace(/_/g, " "))} &middot; ${s.server.size} m</dd></div>
+      <div><dt>Wiped</dt><dd>${ago(s.server.wipeStarted)}</dd></div>
+      <div><dt>Next wipe</dt><dd>${next ? next.toLocaleString(undefined, { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) : "–"}${s.server.nextWipeText && /blueprint|bp/i.test(s.server.nextWipeText) ? " · BP" : ""}</dd></div>
+    </dl>` : `<p class="dim srv-msg">${err ? "Live data is temporarily unavailable." : "Loading live data…"}</p>`}
+    <button class="ip" type="button" data-copy="${esc(sv.connect)}">${esc(sv.connect.replace("client.connect ", ""))} <span>Copy</span></button>
+    <div class="srv-actions"><a class="btn sm" href="${sv.board}">Stats</a><a class="btn sm ghost" href="${sv.board}#heatmap">Heatmap</a><a class="btn sm ghost" href="steam://connect/${esc(sv.connect.replace("client.connect ", ""))}">Join</a></div>
+  </article>`;
+}
+
+async function refresh() {
+  const grid = document.getElementById("grid");
+  const results = await Promise.all(SERVERS.map(sv => loadStats().then(s => [s, null], e => [null, e])));
+  grid.innerHTML = SERVERS.map((sv, i) => card(sv, ...results[i])).join("");
+  copyButtons();
+  const ok = results.some(r => r[0]);
+  document.getElementById("dot").className = ok ? "ok" : "bad";
+  document.getElementById("updated").textContent = ok ? "Updated " + ago(results[0][0].updated) : "Couldn't reach the server";
+}
+document.getElementById("grid").innerHTML = SERVERS.map(sv => card(sv, null, null)).join("");
+refresh(); setInterval(refresh, 60000);
+</script>
+</body>
+</html>
