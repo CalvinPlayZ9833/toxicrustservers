@@ -366,3 +366,16 @@ body.page>main{flex:1;min-height:0}
 .who img,.who .noav{width:28px;height:28px;border-radius:6px;object-fit:cover;flex:none}
 .who .noav{display:grid;place-items:center;background:#2a2f2b;font:700 13px var(--head);font-style:normal;color:var(--mute)}
 .who .on-dot{margin:0}
+body.page>main{width:100%}
+/* map tab: current map big, next map beside it on wide screens */
+#v-heatmap:not([hidden]){display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:22px;align-items:start}
+.mapcard{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.mapcard figcaption{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:2px 12px;margin-bottom:14px}
+.mapcard figcaption .lbl{grid-column:1/-1}
+.mapcard figcaption b{font-size:28px;line-height:1}
+.mapcard figcaption small{justify-self:end}
+.mapcard .map{border-radius:8px;border-color:var(--line)}
+.mapcard + .mapcard figcaption b{font-size:22px}
+.mapcard + .mapcard{position:sticky;top:80px}
+@media (max-width:900px){#v-heatmap:not([hidden]){grid-template-columns:1fr}.mapcard + .mapcard{position:static}}
+.mapcard + .mapcard figcaption small{grid-column:1/-1;justify-self:start}

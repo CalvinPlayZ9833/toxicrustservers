@@ -6,7 +6,7 @@
 <title>Leaderboard | Toxic Servers</title>
 <meta name="description" content="Live player and team standings and a PvP heatmap for Toxic Servers.">
 <link rel="icon" href="img/icon.png">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
 <body class="page">
 
@@ -127,8 +127,8 @@ function drawHeat() {
   const mons = (S.monuments || []).filter(m => !/tunnel|cave|power line|substation/i.test(m[0]));
   $("marks").innerHTML = mons.map(m => { const [u, v] = toPic(m[1], m[2]); const h = .5 * S.server.size / (S.server.size + 2 * MARGIN), L = Math.min(Math.max(u, .5 - h * .82), .5 + h * .82), T = Math.min(Math.max(v, .5 - h * .94), .5 + h * .94);
     return `<span class="mark" style="left:${L * 100}%;top:${T * 100}%">${esc(m[0])}</span>`; }).join("");
-  $("curname").textContent = (S.server.map || "Procedural").replace(/_/g, " ").replace(/\.map$/, "");
-  $("cursub").textContent = S.server.size + " m";
+  $("curname").textContent = (S.server.map || "Procedural").replace(/_/g, " ").replace(/\.map$/, "").replace(/[ _]v?\d[\d.]*$/, "");
+  $("cursub").textContent = S.server.size + " m · " + (S.monuments || []).length + " monuments";
   if (N && N.next) {
     $("nextname").textContent = N.next.title;
     $("nextsub").textContent = S.server.nextWipe ? "from " + new Date(S.server.nextWipe).toLocaleString(undefined, { weekday: "long", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) : "";
