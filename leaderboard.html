@@ -63,7 +63,7 @@
 
 <footer><p>Toxic Servers &middot; toxicrustservers.com</p><p class="dim">Not affiliated with or endorsed by Facepunch Studios.</p></footer>
 
-<script src="common.js?v=6"></script>
+<script src="common.js?v=7"></script>
 <script>
 let S = null, tab = "players", period = "all", sortBy = "elo", range = "wipe", showLabels = true, showZones = false;
 const $ = id => document.getElementById(id);
@@ -96,7 +96,7 @@ function players() {
   const order = [1, 0, 2].filter(i => top[i]);
   $("podium").innerHTML = rows.length ? order.map(i => `<div class="pod p${i + 1}">
       <div class="medal">${i + 1}</div><b>${esc(top[i].name)}</b><span>${fmt(val(top[i].s, sortBy))} ${sortBy === "elo" ? "ELO" : ""}</span><i></i></div>`).join("")
-    : `<p class="empty">No stats yet this wipe. Get on the server and make the board.</p>`;
+    : `<p class="empty">No stats yet. Get on the server and make the board.</p>`;
   const best = (k, label, unit) => {
     const p = rows.slice().sort((a, b) => b.s[k] - a.s[k])[0];
     return `<div><span class="lbl">${label}</span><b>${p && p.s[k] ? esc(p.name) : "–"}</b><small>${p && p.s[k] ? fmt(p.s[k]) + " " + unit : "nobody yet"}</small></div>`;

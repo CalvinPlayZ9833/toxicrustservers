@@ -5,7 +5,7 @@ const CONNECT = "client.connect 107.4.173.78:28015";
 const COLS = ["elo", "k", "d", "hs", "hits", "shots", "farm", "rockets", "c4", "chat", "pt"];
 
 async function loadStats() {
-  const r = await fetch(STATS_BASE + "stats.json", { cache: "no-store" });
+  const r = await fetch(STATS_BASE + "stats.json?t=" + Math.floor(Date.now() / 60000), { cache: "no-store" })  // new query each minute skips GitHub's 5-min cache;
   if (!r.ok) throw new Error("stats " + r.status);
   const s = await r.json();
   // rows arrive as arrays in COLS order to keep the file small
