@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toxic Servers | 2X Quad One Grid | Rust</title>
+<meta name="description" content="Toxic Servers: a 2X Quad One Grid Rust server. Custom maps, map wipes Tuesday and Friday, blueprint wipes Fridays, max group 4.">
+<meta property="og:title" content="Toxic Servers | 2X Quad One Grid">
+<meta property="og:description" content="2X Rust, One Grid custom maps, max group 4. Map wipes Tue and Fri at 5 PM Central.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="#">TOXIC <span>SERVERS</span></a>
+  <nav>
+    <a href="#rates">Rates</a><a href="#wipes">Wipes</a><a href="#features">Features</a><a href="#kits">Kits</a><a href="#rules">Rules</a><a href="#faq">FAQ</a>
+    <a class="nav-cta" href="https://discord.gg/xGaXFRza99" target="_blank" rel="noopener">Discord</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true"><div class="u"></div><div class="d"></div></div>
+  <div class="hero-in">
+    <p class="kicker"><i></i>US &middot; RUST COMMUNITY SERVER<i></i></p>
+    <h1>2X QUAD <span>ONE GRID</span></h1>
+    <p class="lede">A small map, fast rates and vanilla+ gameplay. You'll run into people every few minutes, and nothing's for sale.</p>
+
+    <div class="connect">
+      <div class="connect-l">
+        <span class="lbl">F1 console</span>
+        <code id="cmd">client.connect 107.4.173.78:28015</code>
+      </div>
+      <button class="btn" id="copy" type="button">Copy</button>
+    </div>
+    <p class="or">or search <b>Toxic Servers</b> in the Modded tab of the server browser</p>
+
+    <div class="stats">
+      <div><b>2X</b><span>gather &amp; loot</span></div>
+      <div><b>4</b><span>max group</span></div>
+      <div><b>5 min</b><span>nights</span></div>
+      <div><b id="nextwipe-short">&ndash;</b><span>next wipe</span></div>
+    </div>
+  </div>
+  <div class="tick tl"></div><div class="tick br"></div>
+</section>
+
+<main>
+
+<section id="rates" class="block">
+  <div class="head"><span class="num">01</span><h2>Rates</h2><p>Twice the pace of vanilla. Sulfur stays at 1X so raids still cost something.</p></div>
+  <div class="grid rates">
+    <div class="card"><h3>Gathering</h3><table>
+      <tr><td>Wood, stone, metal, HQM</td><td class="v">2X</td></tr>
+      <tr><td>Cloth, leather, animal fat, meat</td><td class="v">2X</td></tr>
+      <tr><td>Loose pickups (hemp, stones, mushrooms)</td><td class="v">2X</td></tr>
+      <tr><td>Sulfur ore</td><td class="v dim">1X</td></tr>
+      <tr><td>Ore nodes on the map</td><td class="v">Boosted</td></tr>
+    </table></div>
+    <div class="card"><h3>Loot</h3><table>
+      <tr><td>Scrap from crates and barrels</td><td class="v">2X</td></tr>
+      <tr><td>Locked crate hack timer</td><td class="v">10 min</td></tr>
+      <tr><td>Locked crate loot</td><td class="v">Doubled</td></tr>
+      <tr><td>Stack sizes (not explosives or sulfur)</td><td class="v">2X</td></tr>
+    </table></div>
+    <div class="card"><h3>Crafting</h3><table>
+      <tr><td>Crafting time</td><td class="v">Half</td></tr>
+      <tr><td>Furnace smelting speed</td><td class="v">4X</td></tr>
+      <tr><td>Recycler speed</td><td class="v">2X</td></tr>
+      <tr><td>Night length</td><td class="v">5 min</td></tr>
+    </table></div>
+  </div>
+</section>
+
+<section id="wipes" class="block alt">
+  <div class="head"><span class="num">02</span><h2>Wipe schedule</h2><p>Two fresh starts a week. Times are US Central; the countdown below uses your own clock.</p></div>
+  <div class="wipe">
+    <div class="wipe-next">
+      <span class="lbl">Next wipe</span>
+      <div class="count" id="count"><div><b id="d">–</b><span>days</span></div><div><b id="h">–</b><span>hours</span></div><div><b id="m">–</b><span>min</span></div><div><b id="s">–</b><span>sec</span></div></div>
+      <p id="nextwipe">&nbsp;</p>
+    </div>
+    <ol class="week">
+      <li><b>Mon</b></li>
+      <li class="on"><b>Tue</b><span>Map wipe<br>5:00 PM</span></li>
+      <li><b>Wed</b></li>
+      <li><b>Thu</b></li>
+      <li class="on bp"><b>Fri</b><span>Map + BP wipe<br>5:00 PM</span></li>
+      <li><b>Sat</b></li>
+      <li><b>Sun</b></li>
+    </ol>
+  </div>
+  <p class="note">Maps rotate on scheduled wipes, so each week you'll get a different custom One Grid map. Type <code>/wipe</code> in game for the exact time.</p>
+</section>
+
+<section id="features" class="block">
+  <div class="head"><span class="num">03</span><h2>What's on the server</h2><p>Small changes that keep the game moving, with no teleports, homes or remove tools.</p></div>
+  <div class="grid feats">
+    <article class="feat"><h3>Zombies, day and night</h3><p>Zombies roam the map all the time. How many there are depends on the map's size, so a small map won't be crowded and a big one won't feel empty.</p></article>
+    <article class="feat"><h3>Patrol heli every 5 hours</h3><p>It hunts anyone with a weapon out or wearing 5 or more pieces of clothing. If you keep shooting it, it stays: it only leaves after 10 minutes without being hit.</p></article>
+    <article class="feat"><h3>Shared team blueprints</h3><p>Learn a blueprint and your teammates learn it too. New teammates get it after they've been on the team for 10 minutes.</p></article>
+    <article class="feat"><h3>Workbench anywhere in base</h3><p>Craft at your workbench's tier from any room inside a base you have building privilege in. You don't need to stand next to it.</p></article>
+    <article class="feat"><h3>Neutral wildlife</h3><p>Animals don't go after you on sight, so you can farm without a wolf ruining your run.</p></article>
+    <article class="feat"><h3>Minicopters on the roads</h3><p>Once an hour there's a chance a minicopter spawns somewhere on a road. Whoever finds it first gets it.</p></article>
+    <article class="feat"><h3>Custom One Grid maps</h3><p>Hand-built maps around one grid in size, made for close fights. The map changes when the server wipes.</p></article>
+    <article class="feat"><h3>Playtime leaderboard</h3><p>Type <code>/playtime</code> to see who has played the most this wipe and of all time.</p></article>
+  </div>
+</section>
+
+<section id="kits" class="block alt">
+  <div class="head"><span class="num">04</span><h2>Kits</h2><p>Three free kits, all on a timer. Type <code>/kit</code> in game to open the kit menu.</p></div>
+  <div class="grid kits">
+    <div class="kit"><div class="kit-top"><h3>Bow kit</h3><span class="tag">every 1 h</span></div>
+      <ul><li>Hunting bow</li><li>32 wooden arrows</li></ul>
+      <p class="meta">Opens 30 min after wipe &middot; 5 per wipe</p></div>
+    <div class="kit"><div class="kit-top"><h3>Food kit</h3><span class="tag">every 2 h</span></div>
+      <ul><li>5 corn</li><li>2 pumpkins</li></ul>
+      <p class="meta">Available right away &middot; no limit</p></div>
+    <div class="kit purge"><div class="kit-top"><h3>Purge kit</h3><span class="tag">Fridays</span></div>
+      <ul><li>MP5 and 128 pistol ammo</li><li>Road sign kit with coffee can helmet</li><li>4 medical syringes, 4 bandages</li><li>2 wooden barricades</li></ul>
+      <p class="meta">Last 12 hours before Friday's wipe &middot; every 22 h</p></div>
+  </div>
+</section>
+
+<section id="rules" class="block">
+  <div class="head"><span class="num">05</span><h2>Rules</h2><p>Short list. Breaking them gets you banned.</p></div>
+  <ol class="rules">
+    <li><b>Max group of 4.</b> No more than 4 players working together, and that includes allies, door camping for another group and swapping teammates.</li>
+    <li><b>No cheating.</b> No scripts, macros, ESP, aimbots or exploits. Found a bug? Report it in Discord.</li>
+    <li><b>No hate speech.</b> No racism, slurs or harassment in chat, names or signs.</li>
+    <li><b>Respect admins and players.</b> Trash talk is part of Rust. Targeting someone outside the game isn't.</li>
+  </ol>
+</section>
+
+<section id="faq" class="block alt">
+  <div class="head"><span class="num">06</span><h2>FAQ</h2></div>
+  <div class="faq">
+    <details><summary>How do I join?</summary><p>Press F1 in Rust, paste <code>client.connect 107.4.173.78:28015</code> and press Enter. You can also find "Toxic Servers" under the Modded tab.</p></details>
+    <details><summary>Why is it in the Modded tab?</summary><p>Rust lists any server with plugins or changed rates under Modded. Gameplay is still vanilla+: no teleports, homes, remove tools or paid kits.</p></details>
+    <details><summary>The map download is stuck or fails.</summary><p>Custom maps download the first time you join. Leave it running for a minute. If it fails, restart Rust and try again, or tell us in Discord.</p></details>
+    <details><summary>When do blueprints wipe?</summary><p>Every Friday at 5 PM Central. Tuesday wipes only reset the map, so you keep your blueprints.</p></details>
+    <details><summary>Are there any commands?</summary><p><code>/info</code> server info &middot; <code>/wipe</code> wipe times &middot; <code>/pop</code> players online &middot; <code>/playtime</code> leaderboard &middot; <code>/kit</code> kit menu &middot; <code>/discord</code> invite link</p></details>
+  </div>
+</section>
+
+<section class="cta">
+  <h2>See you on the island.</h2>
+  <p>Wipe announcements and support are in the Discord.</p>
+  <div class="cta-b"><a class="btn big" href="https://discord.gg/xGaXFRza99" target="_blank" rel="noopener">Join the Discord</a><button class="btn big ghost" id="copy2" type="button">Copy connect command</button></div>
+</section>
+
+</main>
+
+<footer>
+  <p>Toxic Servers &middot; 2X Quad One Grid &middot; US</p>
+  <p class="dim">Not affiliated with or endorsed by Facepunch Studios. Rust is a trademark of Facepunch Studios Ltd.</p>
+</footer>
+
+<script>
+// Next wipe: Tuesday or Friday at 17:00 America/Chicago.
+function chicagoOffsetMin(d){const p=new Intl.DateTimeFormat("en-US",{timeZone:"America/Chicago",hourCycle:"h23",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"}).formatToParts(d).reduce((a,x)=>(a[x.type]=x.value,a),{});return(Date.UTC(+p.year,p.month-1,+p.day,+p.hour,+p.minute)-d.getTime())/60000}
+function nextWipe(now){
+  for(let i=0;i<8;i++){
+    const t=new Date(now.getTime()+i*864e5);
+    const p=new Intl.DateTimeFormat("en-US",{timeZone:"America/Chicago",year:"numeric",month:"2-digit",day:"2-digit",weekday:"short"}).formatToParts(t).reduce((a,x)=>(a[x.type]=x.value,a),{});
+    if(p.weekday!=="Tue"&&p.weekday!=="Fri")continue;
+    const guess=new Date(Date.UTC(+p.year,p.month-1,+p.day,17,0));
+    const at=new Date(guess.getTime()-chicagoOffsetMin(guess)*60000);
+    if(at>now)return{at,bp:p.weekday==="Fri"};
+  }
+}
+const $=id=>document.getElementById(id), pad=n=>String(n).padStart(2,"0");
+function tick(){
+  const now=new Date(), w=nextWipe(now); if(!w)return;
+  let s=Math.max(0,Math.floor((w.at-now)/1000));
+  const d=Math.floor(s/86400); s%=86400; const h=Math.floor(s/3600); s%=3600; const m=Math.floor(s/60); s%=60;
+  $("d").textContent=d; $("h").textContent=pad(h); $("m").textContent=pad(m); $("s").textContent=pad(s);
+  $("nextwipe").textContent=(w.bp?"Map + blueprint wipe · ":"Map wipe · ")+w.at.toLocaleString(undefined,{weekday:"long",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})+" your time";
+  $("nextwipe-short").textContent=d>0?d+"d "+h+"h":h+"h "+m+"m";
+}
+tick(); setInterval(tick,1000);
+function copy(btn){navigator.clipboard.writeText($("cmd").textContent).then(()=>{const t=btn.textContent;btn.textContent="Copied";setTimeout(()=>btn.textContent=t,1500)})}
+$("copy").onclick=()=>copy($("copy")); $("copy2").onclick=()=>copy($("copy2"));
+</script>
+</body>
+</html>
