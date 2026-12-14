@@ -339,3 +339,11 @@ footer .dim{color:var(--dim);font-size:12px}
 .map.nomap{background:#141715;display:grid;place-items:center}
 .map.nomap>*{display:none}
 .map.nomap::after{content:attr(data-msg);color:var(--dim);padding:20px;text-align:center}
+/* footer sits at the bottom on short pages */
+body.page{min-height:100vh;display:flex;flex-direction:column}
+body.page>main{flex:1;min-height:0}
+/* store: a stencilled stamp, not a glow */
+.soon-page h1{color:var(--text);text-shadow:none;font-size:clamp(44px,9vw,110px);letter-spacing:.06em;
+  border:6px solid var(--rust);padding:.12em .4em .08em;transform:rotate(-4deg);
+  -webkit-mask:repeating-linear-gradient(118deg,#000 0 7px,rgba(0,0,0,.82) 7px 9px);mask:repeating-linear-gradient(118deg,#000 0 7px,rgba(0,0,0,.82) 7px 9px)}
+.soon-page h1 span{color:var(--rust)}
