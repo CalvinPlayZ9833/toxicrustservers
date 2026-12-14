@@ -355,3 +355,14 @@ body.page>main{flex:1;min-height:0}
 .mapcard figcaption small{color:var(--dim)}
 .mapcard .map{width:100%;border-radius:10px}
 .mapcard .note{margin-top:10px}
+/* player pictures */
+.pod .medal{position:relative;overflow:visible}
+.pod .medal img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.pod .medal em{position:absolute;right:-6px;bottom:-6px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:700 14px var(--head);font-style:normal;background:#2a2f2b;border:2px solid var(--line2);color:var(--text)}
+.pod.p1 .medal em{background:var(--green);border-color:var(--green);color:#0d1a08}
+.pod.p2 .medal em{border-color:#c9c4b8}.pod.p3 .medal em{border-color:var(--rust)}
+.pod .medal{width:72px;height:72px}.pod.p1 .medal{width:92px;height:92px}
+.who{display:inline-flex;align-items:center;gap:10px}
+.who img,.who .noav{width:28px;height:28px;border-radius:6px;object-fit:cover;flex:none}
+.who .noav{display:grid;place-items:center;background:#2a2f2b;font:700 13px var(--head);font-style:normal;color:var(--mute)}
+.who .on-dot{margin:0}

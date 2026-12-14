@@ -6,7 +6,7 @@
 <title>Leaderboard | Toxic Servers</title>
 <meta name="description" content="Live player and team standings and a PvP heatmap for Toxic Servers.">
 <link rel="icon" href="img/icon.png">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body class="page">
 
@@ -39,7 +39,7 @@
     <div class="podium" id="podium"></div>
     <div class="awards" id="awards"></div>
     <div class="table-wrap"><table class="board" id="ptable">
-      <thead><tr><th>#</th><th class="l">Player</th><th data-s="elo" class="on">ELO</th><th data-s="k">Kills</th><th data-s="d">Deaths</th><th data-s="kd">K/D</th><th data-s="hs">HS</th><th data-s="hits">Hits</th><th data-s="acc">Acc</th><th data-s="farm">Farm</th><th data-s="pt">Played</th></tr></thead>
+      <thead><tr><th>#</th><th class="l">Player</th><th data-s="elo" class="on">Points</th><th data-s="k">Kills</th><th data-s="d">Deaths</th><th data-s="kd">K/D</th><th data-s="hs">HS</th><th data-s="hits">Hits</th><th data-s="acc">Acc</th><th data-s="farm">Farm</th><th data-s="pt">Played</th></tr></thead>
       <tbody></tbody>
     </table></div>
   </section>
@@ -60,7 +60,7 @@
 
 <footer><p>Toxic Servers &middot; toxicrustservers.com</p><p class="dim">Not affiliated with or endorsed by Facepunch Studios.</p></footer>
 
-<script src="common.js?v=8"></script>
+<script src="common.js?v=9"></script>
 <script>
 let S = null, N = null, tab = "players", period = "all", sortBy = "elo";
 const $ = id => document.getElementById(id);
@@ -92,7 +92,7 @@ function players() {
   const top = rows.slice(0, 3);
   const order = [1, 0, 2].filter(i => top[i]);
   $("podium").innerHTML = rows.length ? order.map(i => `<div class="pod p${i + 1}">
-      <div class="medal">${i + 1}</div><b>${esc(top[i].name)}</b><span>${fmt(val(top[i].s, sortBy))} ${sortBy === "elo" ? "ELO" : ""}</span><i></i></div>`).join("")
+      <div class="medal">${top[i].av ? `<img src="${esc(top[i].av)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : esc(top[i].name.slice(0, 1).toUpperCase())}<em>${i + 1}</em></div><b>${esc(top[i].name)}</b><span>${fmt(val(top[i].s, sortBy))} ${sortBy === "elo" ? "points" : ""}</span><i></i></div>`).join("")
     : `<p class="empty">No stats yet. Get on the server and make the board.</p>`;
   const best = (k, label, unit) => {
     const p = rows.slice().sort((a, b) => b.s[k] - a.s[k])[0];
@@ -101,7 +101,7 @@ function players() {
   $("awards").innerHTML = best("farm", "Top farmer", "farmed") + best("k", "Top PvPer", "kills") + best("rockets", "Top raider", "rockets") + best("pt", "Most played", "minutes");
   const list = rows.filter(p => !q || p.name.toLowerCase().includes(q));
   $("ptable").tBodies[0].innerHTML = list.map(p => `<tr${p.online ? ' class="online"' : ""}>
-      <td>${rows.indexOf(p) + 1}</td><td class="l">${p.online ? '<i class="on-dot" title="Online now"></i>' : ""}${esc(p.name)}</td>
+      <td>${rows.indexOf(p) + 1}</td><td class="l"><span class="who">${p.av ? `<img src="${esc(p.av)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<i class="noav">${esc(p.name.slice(0, 1).toUpperCase())}</i>`}${esc(p.name)}${p.online ? '<i class="on-dot" title="Online now"></i>' : ""}</span></td>
       <td class="hi">${fmt(p.s.elo)}</td><td>${p.s.k}</td><td>${p.s.d}</td><td class="kd">${kd(p.s)}</td><td>${p.s.hs}</td><td>${fmt(p.s.hits)}</td><td>${acc(p.s)}</td><td class="farm">${fmt(p.s.farm)}</td><td>${hours(p.s.pt)}</td></tr>`).join("")
     || `<tr><td colspan="11" class="empty">${q ? "No player matches that name." : "No stats yet."}</td></tr>`;
 }
@@ -125,7 +125,8 @@ function drawHeat() {
   (S.kills || []).forEach(k => { const [u, v] = toPic(k[0], k[1]); const gr = g.createRadialGradient(u * W, v * W, 0, u * W, v * W, 26);
     gr.addColorStop(0, "rgba(255,60,30,.55)"); gr.addColorStop(1, "rgba(255,60,30,0)"); g.fillStyle = gr; g.fillRect(u * W - 26, v * W - 26, 52, 52); });
   const mons = (S.monuments || []).filter(m => !/tunnel|cave|power line|substation/i.test(m[0]));
-  $("marks").innerHTML = mons.map(m => { const [u, v] = toPic(m[1], m[2]); return `<span class="mark" style="left:${u * 100}%;top:${v * 100}%">${esc(m[0])}</span>`; }).join("");
+  $("marks").innerHTML = mons.map(m => { const [u, v] = toPic(m[1], m[2]); const h = .5 * S.server.size / (S.server.size + 2 * MARGIN), L = Math.min(Math.max(u, .5 - h * .82), .5 + h * .82), T = Math.min(Math.max(v, .5 - h * .94), .5 + h * .94);
+    return `<span class="mark" style="left:${L * 100}%;top:${T * 100}%">${esc(m[0])}</span>`; }).join("");
   $("curname").textContent = (S.server.map || "Procedural").replace(/_/g, " ").replace(/\.map$/, "");
   $("cursub").textContent = S.server.size + " m";
   if (N && N.next) {

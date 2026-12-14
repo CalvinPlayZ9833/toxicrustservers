@@ -10,7 +10,7 @@ async function loadStats() {
   const s = await r.json();
   // rows arrive as arrays in COLS order to keep the file small
   const obj = row => Object.fromEntries((s.columns || COLS).map((c, i) => [c, row[i] || 0]));
-  s.players = (s.players || []).map(p => ({ name: p.n, team: p.team, online: p.on, wipe: obj(p.w), all: obj(p.a) }));
+  s.players = (s.players || []).map(p => ({ name: p.n, av: p.av, team: p.team, online: p.on, wipe: obj(p.w), all: obj(p.a) }));
   return s;
 }
 
