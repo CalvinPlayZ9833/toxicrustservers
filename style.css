@@ -332,3 +332,5 @@ footer .dim{color:var(--dim);font-size:12px}
   .srv-grid{grid-template-columns:1fr}
 }
 [hidden]{display:none!important}
+.soon-page{min-height:70vh;display:grid;place-items:center;text-align:center}
+.soon-page h1{font-size:clamp(56px,12vw,150px);text-transform:uppercase;color:var(--green);text-shadow:0 0 40px rgba(107,224,74,.25)}

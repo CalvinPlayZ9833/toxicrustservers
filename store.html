@@ -6,7 +6,7 @@
 <title>Store | Toxic Servers</title>
 <meta name="description" content="The Toxic Servers store is coming soon.">
 <link rel="icon" href="img/icon.png">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body class="page">
 
@@ -18,51 +18,12 @@
   </nav>
 </header>
 
-<main class="wrap">
-  <div class="page-head center">
-    <span class="soon-tag">Coming soon</span>
-    <h1>Store</h1>
-    <p class="dim">The store isn't open yet. When it is, purchases are delivered to your linked Steam and Discord accounts automatically.</p>
-  </div>
-
-  <div id="store"></div>
-
-  <p class="note center">Nothing can be bought right now. <a href="link.html">Link your accounts</a> ahead of time and you'll be ready on day one.</p>
+<main class="wrap soon-page">
+  <h1>Coming soon!</h1>
 </main>
 
 <footer><p>Toxic Servers &middot; toxicrustservers.com</p><p class="dim">Not affiliated with or endorsed by Facepunch Studios.</p></footer>
 
-<script src="common.js"></script>
-<script>
-// Product list. To open the store: fill in real items and prices, set OPEN = true and wire checkout().
-// Until then every card shows "Coming soon" and nothing can be clicked through.
-const OPEN = false;
-const SECTIONS = [
-  { title: "Ranks", blurb: "A rank on every Toxic server for 30 days. Perks are listed on each rank.", items: [
-    { name: "Rank 1", price: null }, { name: "Rank 2", price: null }, { name: "Rank 3", price: null }, { name: "Rank 4", price: null } ] },
-  { title: "Kits", blurb: "Redeem in game with /kit once bought.", items: [
-    { name: "Kit 1", price: null }, { name: "Kit 2", price: null }, { name: "Kit 3", price: null }, { name: "Kit 4", price: null } ] },
-  { title: "Support the server", blurb: "Helps pay for hosting. Cosmetic thanks only.", items: [
-    { name: "Supporter", price: null } ] }
-];
 
-function checkout(item) {
-  // shortcut: no payment provider yet; this is where a checkout link (Tebex, PayPal, Stripe) goes when the store opens
-  alert("The store opens soon. Watch the Discord for the announcement.");
-}
-
-document.getElementById("store").innerHTML = SECTIONS.map(s => `
-  <section class="shop">
-    <h2>${esc(s.title)}</h2><p class="dim">${esc(s.blurb)}</p>
-    <div class="shop-grid">${s.items.map((it, i) => `
-      <div class="prod${OPEN ? "" : " soon"}">
-        <div class="prod-art"><span>${esc(it.name)}</span></div>
-        <div class="prod-price">${OPEN && it.price ? "$" + it.price.toFixed(2) : "Coming soon"}</div>
-        <button class="prod-btn" type="button" ${OPEN ? "" : "disabled"} data-s="${esc(s.title)}" data-i="${i}">${OPEN ? "View" : "Soon"}</button>
-      </div>`).join("")}
-    </div>
-  </section>`).join("");
-document.querySelectorAll(".prod-btn").forEach(b => b.onclick = () => checkout(SECTIONS.find(s => s.title === b.dataset.s).items[+b.dataset.i]));
-</script>
 </body>
 </html>
