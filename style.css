@@ -347,3 +347,11 @@ body.page>main{flex:1;min-height:0}
   border:6px solid var(--rust);padding:.12em .4em .08em;transform:rotate(-4deg);
   -webkit-mask:repeating-linear-gradient(118deg,#000 0 7px,rgba(0,0,0,.82) 7px 9px);mask:repeating-linear-gradient(118deg,#000 0 7px,rgba(0,0,0,.82) 7px 9px)}
 .soon-page h1 span{color:var(--rust)}
+/* map tab: big, stacked */
+.mapcard{margin:0 auto 40px;max-width:1000px}
+.mapcard figcaption{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+.mapcard figcaption .lbl{font:700 12px var(--head);letter-spacing:.18em;text-transform:uppercase;color:var(--green)}
+.mapcard figcaption b{font:700 30px var(--head);text-transform:uppercase}
+.mapcard figcaption small{color:var(--dim)}
+.mapcard .map{width:100%;border-radius:10px}
+.mapcard .note{margin-top:10px}

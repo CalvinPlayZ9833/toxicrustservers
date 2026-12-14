@@ -6,7 +6,7 @@
 <title>Servers | Toxic Servers</title>
 <meta name="description" content="Live population, map and wipe times for Toxic Servers Rust servers.">
 <link rel="icon" href="img/icon.png">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body class="page">
 
@@ -28,7 +28,7 @@
 
 <footer><p>Toxic Servers &middot; toxicrustservers.com</p><p class="dim">Not affiliated with or endorsed by Facepunch Studios.</p></footer>
 
-<script src="common.js?v=7"></script>
+<script src="common.js?v=8"></script>
 <script>
 // One card per server. Live numbers come from that server's stats file; add more servers here.
 const SERVERS = [
@@ -53,7 +53,7 @@ function card(sv, s, err) {
       <div><dt>Next wipe</dt><dd>${next ? next.toLocaleString(undefined, { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) : "–"}${s.server.nextWipeText && /blueprint|bp/i.test(s.server.nextWipeText) ? " · BP" : ""}</dd></div>
     </dl>` : `<p class="dim srv-msg">${err ? "Live data is temporarily unavailable." : "Loading live data…"}</p>`}
     <button class="ip" type="button" data-copy="${esc(sv.connect)}">${esc(sv.connect.replace("client.connect ", ""))} <span>Copy</span></button>
-    <div class="srv-actions"><a class="btn sm" href="${sv.board}">Stats</a><a class="btn sm ghost" href="${sv.board}#heatmap">Heatmap</a><a class="btn sm ghost" href="steam://connect/${esc(sv.connect.replace("client.connect ", ""))}">Join</a></div>
+    <div class="srv-actions"><a class="btn sm" href="${sv.board}">Stats</a><a class="btn sm ghost" href="${sv.board}#map">Map</a><a class="btn sm ghost" href="steam://connect/${esc(sv.connect.replace("client.connect ", ""))}">Join</a></div>
   </article>`;
 }
 

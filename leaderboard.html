@@ -6,7 +6,7 @@
 <title>Leaderboard | Toxic Servers</title>
 <meta name="description" content="Live player and team standings and a PvP heatmap for Toxic Servers.">
 <link rel="icon" href="img/icon.png">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body class="page">
 
@@ -23,7 +23,7 @@
     <h1>Leaderboard</h1>
     <p class="live"><i id="dot"></i>Live standings from the server. <span id="updated" class="dim">Loading…</span></p>
     <div class="seg big" id="tabs">
-      <button data-tab="players" class="on">Players</button><button data-tab="heatmap">Heatmap</button>
+      <button data-tab="players" class="on">Players</button><button data-tab="heatmap">Map</button>
     </div>
   </div>
 
@@ -44,28 +44,25 @@
     </table></div>
   </section>
 
-  <!-- heatmap -->
+  <!-- maps -->
   <section id="v-heatmap" hidden>
-    <div class="toolbar">
-      <div class="seg" id="range"><button data-r="wipe" class="on">This wipe</button><button data-r="7d">Last 7 days</button><button data-r="24h">Last 24 h</button></div>
-      <div class="seg"><button id="labels" class="on">Labels</button><button id="zones">Hot zones</button></div>
-    </div>
-    <div class="heat">
-      <div class="map" id="map" data-msg="Map is loading… if it doesn't show, the game server is restarting."><img id="mapimg" alt="Map of the current wipe"><canvas id="heat"></canvas><div id="marks"></div></div>
-      <aside>
-        <div class="tiles two"><div><b id="hkills">0</b><span>kills mapped</span></div><div><b id="hbusy">0</b><span>busiest zone</span></div></div>
-        <div class="panel"><h3>Active locations</h3><ol id="locs" class="locs"></ol></div>
-        <p class="note">Every player-on-player kill is plotted where the victim died. Nearby kills are grouped so no single spot is exact.</p>
-      </aside>
-    </div>
+    <figure class="mapcard">
+      <figcaption><span class="lbl">Current map</span><b id="curname">–</b><small id="cursub"></small></figcaption>
+      <div class="map" id="map" data-msg="Map picture loading…"><img id="mapimg" alt="Current map"><canvas id="heat"></canvas><div id="marks"></div></div>
+      <p class="note">Red spots are where players have been killed by other players this wipe.</p>
+    </figure>
+    <figure class="mapcard">
+      <figcaption><span class="lbl">Next map</span><b id="nextname">–</b><small id="nextsub"></small></figcaption>
+      <div class="map" id="nmap" data-msg="Picture of this map coming soon."><img id="nextimg" alt="Next map"></div>
+    </figure>
   </section>
 </main>
 
 <footer><p>Toxic Servers &middot; toxicrustservers.com</p><p class="dim">Not affiliated with or endorsed by Facepunch Studios.</p></footer>
 
-<script src="common.js?v=7"></script>
+<script src="common.js?v=8"></script>
 <script>
-let S = null, tab = "players", period = "all", sortBy = "elo", range = "wipe", showLabels = true, showZones = false;
+let S = null, N = null, tab = "players", period = "all", sortBy = "elo";
 const $ = id => document.getElementById(id);
 const val = (s, key) => key === "kd" ? +kd(s) : key === "acc" ? (s.shots ? s.hits / s.shots : 0) : s[key];
 
@@ -75,7 +72,7 @@ function setTab(t) {
   ["players", "heatmap"].forEach(v => ($("v-" + v).hidden = v !== t));
   document.querySelector(".toolbar").hidden = $("tiles").hidden = t === "heatmap";
   if (t === "heatmap") drawHeat();
-  history.replaceState(null, "", t === "players" ? location.pathname : "#" + t);
+  history.replaceState(null, "", t === "players" ? location.pathname : "#map");
 }
 
 function tiles() {
@@ -114,42 +111,29 @@ function players() {
 const MARGIN = 500;
 const toPic = (x, z) => [(x + S.server.size / 2 + MARGIN) / (S.server.size + 2 * MARGIN), 1 - (z + S.server.size / 2 + MARGIN) / (S.server.size + 2 * MARGIN)];
 
-function kills() {
-  const now = Date.now() / 1000, since = range === "24h" ? now - 86400 : range === "7d" ? now - 7 * 86400 : 0;
-  return (S.kills || []).filter(k => k[2] >= since);
+// a rendered map has a 500 m ocean border; zoom the picture so only the island area shows
+function fit(box, size) {
+  const scale = (size + 2 * MARGIN) / size;
+  box.querySelectorAll("img,canvas,#marks").forEach(e => { e.style.width = scale * 100 + "%"; e.style.left = e.style.top = -(scale - 1) / 2 * 100 + "%"; });
 }
 
 function drawHeat() {
   if (!S) return;
-  const img = $("mapimg"), cv = $("heat"), box = $("map");
-  // zoom in on the island: show only the land area of the render
-  const scale = (S.server.size + 2 * MARGIN) / S.server.size;
-  img.style.width = cv.style.width = $("marks").style.width = scale * 100 + "%";
-  img.style.left = cv.style.left = $("marks").style.left = -(scale - 1) / 2 * 100 + "%";
-  img.style.top = cv.style.top = $("marks").style.top = -(scale - 1) / 2 * 100 + "%";
-  const W = 900; cv.width = cv.height = W;
+  fit($("map"), S.server.size);
+  const cv = $("heat"), W = 1100; cv.width = cv.height = W;
   const g = cv.getContext("2d"); g.clearRect(0, 0, W, W);
-  const ks = kills();
-  // density: draw soft dots into an alpha layer, then colour by intensity
-  const a = document.createElement("canvas"); a.width = a.height = W; const ag = a.getContext("2d");
-  ks.forEach(k => { const [u, v] = toPic(k[0], k[1]); const r = 22; const gr = ag.createRadialGradient(u * W, v * W, 0, u * W, v * W, r);
-    gr.addColorStop(0, "rgba(0,0,0,0.22)"); gr.addColorStop(1, "rgba(0,0,0,0)"); ag.fillStyle = gr; ag.fillRect(u * W - r, v * W - r, 2 * r, 2 * r); });
-  const px = ag.getImageData(0, 0, W, W), d = px.data;
-  const ramp = [[38, 84, 255], [0, 200, 255], [107, 224, 74], [255, 214, 0], [255, 70, 40]];
-  for (let i = 0; i < d.length; i += 4) { const t = d[i + 3] / 255; if (!t) continue; const f = Math.min(ramp.length - 1.001, t * (ramp.length - 1) * 1.1), j = Math.floor(f), m = f - j;
-    for (let c = 0; c < 3; c++) d[i + c] = ramp[j][c] + (ramp[j + 1][c] - ramp[j][c]) * m; d[i + 3] = Math.min(230, 60 + t * 400); }
-  g.putImageData(px, 0, 0);
-  // group kills by nearest monument for the list and hot zones
+  (S.kills || []).forEach(k => { const [u, v] = toPic(k[0], k[1]); const gr = g.createRadialGradient(u * W, v * W, 0, u * W, v * W, 26);
+    gr.addColorStop(0, "rgba(255,60,30,.55)"); gr.addColorStop(1, "rgba(255,60,30,0)"); g.fillStyle = gr; g.fillRect(u * W - 26, v * W - 26, 52, 52); });
   const mons = (S.monuments || []).filter(m => !/tunnel|cave|power line|substation/i.test(m[0]));
-  const near = k => { let best = null, bd = 1e9; mons.forEach(m => { const dd = (m[1] - k[0]) ** 2 + (m[2] - k[1]) ** 2; if (dd < bd) { bd = dd; best = m; } }); return bd < 160 * 160 ? best : null; };
-  const count = new Map(); ks.forEach(k => { const m = near(k); const key = m ? m[0] : "Open ground"; count.set(key, (count.get(key) || 0) + 1); });
-  const top = [...count.entries()].sort((a, b) => b[1] - a[1]);
-  $("hkills").textContent = fmt(ks.length); $("hbusy").textContent = top[0] ? fmt(top[0][1]) : 0;
-  $("locs").innerHTML = top.slice(0, 6).map(([n, c]) => `<li><span>${esc(n)}</span><b>${c}</b><i style="width:${100 * c / top[0][1]}%"></i></li>`).join("") || `<li class="empty">No PvP kills in this time range.</li>`;
-  const ranked = top.map(t => t[0]);
-  $("marks").innerHTML = mons.map(m => { const [u, v] = toPic(m[1], m[2]); const r = ranked.indexOf(m[0]);
-      const hot = showZones && r >= 0 && r < 6; if (!showLabels && !hot) return "";
-      return `<span class="mark${hot ? " hot" : ""}" style="left:${u * 100}%;top:${v * 100}%">${hot ? `<em>${r + 1}</em>` : ""}${showLabels ? esc(m[0]) : ""}</span>`; }).join("");
+  $("marks").innerHTML = mons.map(m => { const [u, v] = toPic(m[1], m[2]); return `<span class="mark" style="left:${u * 100}%;top:${v * 100}%">${esc(m[0])}</span>`; }).join("");
+  $("curname").textContent = (S.server.map || "Procedural").replace(/_/g, " ").replace(/\.map$/, "");
+  $("cursub").textContent = S.server.size + " m";
+  if (N && N.next) {
+    $("nextname").textContent = N.next.title;
+    $("nextsub").textContent = S.server.nextWipe ? "from " + new Date(S.server.nextWipe).toLocaleString(undefined, { weekday: "long", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) : "";
+    if (N.next.pic) { if (!$("nextimg").src.endsWith(N.next.pic)) $("nextimg").src = STATS_BASE + N.next.pic; fit($("nmap"), N.next.size || 3000); }
+    else $("nmap").classList.add("nomap");
+  }
 }
 
 
@@ -158,6 +142,7 @@ function render() { if (!S) return; tiles(); players(); if (tab === "heatmap") d
 async function refresh() {
   try {
     S = await loadStats();
+    N = await fetch(STATS_BASE + "next.json", { cache: "no-store" }).then(r => r.ok ? r.json() : null, () => null);
     $("dot").className = Date.now() / 1000 - S.updated < 900 ? "ok" : "bad";
     $("updated").textContent = "Updated " + ago(S.updated);
     render();
@@ -168,16 +153,14 @@ async function refresh() {
 
 document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => setTab(b.dataset.tab));
 document.querySelectorAll("#period button").forEach(b => b.onclick = () => { period = b.dataset.p; document.querySelectorAll("#period button").forEach(x => x.classList.toggle("on", x === b)); render(); });
-document.querySelectorAll("#range button").forEach(b => b.onclick = () => { range = b.dataset.r; document.querySelectorAll("#range button").forEach(x => x.classList.toggle("on", x === b)); drawHeat(); });
 document.querySelectorAll("#ptable th[data-s]").forEach(th => th.onclick = () => { sortBy = th.dataset.s; document.querySelectorAll("#ptable th").forEach(x => x.classList.toggle("on", x === th)); players(); });
-$("labels").onclick = () => { showLabels = !showLabels; $("labels").classList.toggle("on", showLabels); drawHeat(); };
-$("zones").onclick = () => { showZones = !showZones; $("zones").classList.toggle("on", showZones); drawHeat(); };
 $("search").oninput = players;
 $("mapimg").crossOrigin = "anonymous";
-$("mapimg").onerror = () => { $("map").classList.add("nomap"); };
-$("mapimg").onload = () => { $("map").classList.remove("nomap"); };
+["map", "nmap"].forEach(id => { const img = $(id).querySelector("img");
+  img.onerror = () => $(id).classList.add("nomap"); img.onload = () => $(id).classList.remove("nomap"); });
+$("nextimg").crossOrigin = "anonymous";
 $("mapimg").src = STATS_BASE + "map.png";
-setTab(location.hash === "#heatmap" ? "heatmap" : "players");
+setTab(/^#(heatmap|map)$/.test(location.hash) ? "heatmap" : "players");
 refresh(); setInterval(refresh, 60000);
 </script>
 </body>
