@@ -6,7 +6,7 @@
 <title>Leaderboard | Toxic Servers</title>
 <meta name="description" content="Live player and team standings and a PvP heatmap for Toxic Servers.">
 <link rel="icon" href="img/icon.png">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body class="page">
 
@@ -23,14 +23,14 @@
     <h1>Leaderboard</h1>
     <p class="live"><i id="dot"></i>Live standings from the server. <span id="updated" class="dim">Loading…</span></p>
     <div class="seg big" id="tabs">
-      <button data-tab="players" class="on">Players</button><button data-tab="teams">Teams</button><button data-tab="heatmap">Heatmap</button>
+      <button data-tab="players" class="on">Players</button><button data-tab="heatmap">Heatmap</button>
     </div>
   </div>
 
   <div class="tiles" id="tiles"></div>
 
   <div class="toolbar">
-    <div class="seg" id="period"><button data-p="wipe" class="on">This wipe</button><button data-p="all">All time</button></div>
+    <div class="seg" id="period"><button data-p="all" class="on">All time</button><button data-p="wipe">This wipe</button></div>
     <input id="search" type="search" placeholder="Search players…" autocomplete="off">
   </div>
 
@@ -44,15 +44,6 @@
     </table></div>
   </section>
 
-  <!-- teams -->
-  <section id="v-teams" hidden>
-    <div class="table-wrap"><table class="board" id="ttable">
-      <thead><tr><th>#</th><th class="l">Team</th><th class="l">Members</th><th>ELO</th><th>Kills</th><th>Deaths</th><th>K/D</th><th>Farm</th><th>Rockets + C4</th></tr></thead>
-      <tbody></tbody>
-    </table></div>
-    <p class="note">Teams are the in-game teams of 2 or more players, named after the leader. Team stats count this wipe.</p>
-  </section>
-
   <!-- heatmap -->
   <section id="v-heatmap" hidden>
     <div class="toolbar">
@@ -60,12 +51,10 @@
       <div class="seg"><button id="labels" class="on">Labels</button><button id="zones">Hot zones</button></div>
     </div>
     <div class="heat">
-      <div class="map" id="map"><img id="mapimg" alt="Map of the current wipe"><canvas id="heat"></canvas><div id="marks"></div></div>
+      <div class="map" id="map" data-msg="Map is loading… if it doesn't show, the game server is restarting."><img id="mapimg" alt="Map of the current wipe"><canvas id="heat"></canvas><div id="marks"></div></div>
       <aside>
         <div class="tiles two"><div><b id="hkills">0</b><span>kills mapped</span></div><div><b id="hbusy">0</b><span>busiest zone</span></div></div>
         <div class="panel"><h3>Active locations</h3><ol id="locs" class="locs"></ol></div>
-        <div class="panel"><h3>PvP density</h3><div class="legend"></div><div class="legend-l"><span>Low</span><span>High</span></div></div>
-        <a class="btn ghost wide" id="dl" download="toxic-heatmap.png">Download image</a>
         <p class="note">Every player-on-player kill is plotted where the victim died. Nearby kills are grouped so no single spot is exact.</p>
       </aside>
     </div>
@@ -76,15 +65,15 @@
 
 <script src="common.js?v=3"></script>
 <script>
-let S = null, tab = "players", period = "wipe", sortBy = "elo", range = "wipe", showLabels = true, showZones = false;
+let S = null, tab = "players", period = "all", sortBy = "elo", range = "wipe", showLabels = true, showZones = false;
 const $ = id => document.getElementById(id);
 const val = (s, key) => key === "kd" ? +kd(s) : key === "acc" ? (s.shots ? s.hits / s.shots : 0) : s[key];
 
 function setTab(t) {
   tab = t;
   document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === t));
-  ["players", "teams", "heatmap"].forEach(v => ($("v-" + v).hidden = v !== t));
-  document.querySelector(".toolbar").hidden = t === "heatmap";
+  ["players", "heatmap"].forEach(v => ($("v-" + v).hidden = v !== t));
+  document.querySelector(".toolbar").hidden = $("tiles").hidden = t === "heatmap";
   if (t === "heatmap") drawHeat();
   history.replaceState(null, "", t === "players" ? location.pathname : "#" + t);
 }
@@ -120,12 +109,6 @@ function players() {
     || `<tr><td colspan="11" class="empty">${q ? "No player matches that name." : "No stats yet."}</td></tr>`;
 }
 
-function teams() {
-  const ts = (S.teams || []).slice().sort((a, b) => b.elo - a.elo || b.k - a.k);
-  $("ttable").tBodies[0].innerHTML = ts.map((t, i) => `<tr><td>${i + 1}</td><td class="l"><b>${esc(t.name)}</b></td><td class="l dim">${t.members.map(esc).join(", ")}</td>
-      <td class="hi">${fmt(t.elo)}</td><td>${t.k}</td><td>${t.d}</td><td class="kd">${(t.d ? t.k / t.d : t.k).toFixed(2)}</td><td class="farm">${fmt(t.farm)}</td><td>${t.raid}</td></tr>`).join("")
-    || `<tr><td colspan="9" class="empty">No teams of 2 or more online this wipe yet.</td></tr>`;
-}
 
 // world coordinates -> share of the picture. world.rendermap adds a 500 m ocean border on every side.
 const MARGIN = 500;
@@ -169,16 +152,8 @@ function drawHeat() {
       return `<span class="mark${hot ? " hot" : ""}" style="left:${u * 100}%;top:${v * 100}%">${hot ? `<em>${r + 1}</em>` : ""}${showLabels ? esc(m[0]) : ""}</span>`; }).join("");
 }
 
-$("dl").addEventListener("click", e => {
-  // flatten map + heat into one picture
-  const img = $("mapimg"); if (!img.complete || !img.naturalWidth) { e.preventDefault(); return; }
-  const out = document.createElement("canvas"); out.width = out.height = 1200; const o = out.getContext("2d");
-  const scale = (S.server.size + 2 * MARGIN) / S.server.size, off = -(scale - 1) / 2 * 1200;
-  o.drawImage(img, off, off, 1200 * scale, 1200 * scale); o.drawImage($("heat"), off, off, 1200 * scale, 1200 * scale);
-  try { $("dl").href = out.toDataURL("image/png"); } catch (_) { e.preventDefault(); }
-});
 
-function render() { if (!S) return; tiles(); players(); teams(); if (tab === "heatmap") drawHeat(); }
+function render() { if (!S) return; tiles(); players(); if (tab === "heatmap") drawHeat(); }
 
 async function refresh() {
   try {
@@ -199,8 +174,10 @@ $("labels").onclick = () => { showLabels = !showLabels; $("labels").classList.to
 $("zones").onclick = () => { showZones = !showZones; $("zones").classList.toggle("on", showZones); drawHeat(); };
 $("search").oninput = players;
 $("mapimg").crossOrigin = "anonymous";
+$("mapimg").onerror = () => { $("map").classList.add("nomap"); };
+$("mapimg").onload = () => { $("map").classList.remove("nomap"); };
 $("mapimg").src = STATS_BASE + "map.png";
-setTab(location.hash === "#heatmap" ? "heatmap" : location.hash === "#teams" ? "teams" : "players");
+setTab(location.hash === "#heatmap" ? "heatmap" : "players");
 refresh(); setInterval(refresh, 60000);
 </script>
 </body>
