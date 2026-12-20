@@ -9,7 +9,7 @@
 <meta property="og:title" content="Toxic Servers | 2X Quad One Grid">
 <meta property="og:description" content="2X Rust, One Grid custom maps, max group 4. Map wipes Tue and Fri at 5 PM Central.">
 <link rel="icon" href="img/icon.png">
-<link rel="stylesheet" href="style.css?v=14">
+<link rel="stylesheet" href="style.css?v=15">
 </head>
 <body>
 
@@ -104,7 +104,12 @@
     <article class="feat"><h3>Shared team blueprints</h3><p>Learn a blueprint and your teammates learn it too. New teammates get it after they've been on the team for 10 minutes.</p></article>
     <article class="feat"><h3>Workbench anywhere in base</h3><p>Craft at your workbench's tier from any room inside a base you have building privilege in. You don't need to stand next to it.</p></article>
     <article class="feat"><h3>Neutral wildlife</h3><p>Animals don't go after you on sight, so you can farm without a wolf ruining your run.</p></article>
-    <article class="feat"><h3>Minicopters on the roads</h3><p>Once an hour there's a chance a minicopter spawns somewhere on a road. Whoever finds it first gets it.</p></article>
+    <article class="feat"><h3>Minicopters on the roads</h3><p>Every so often a minicopter spawns somewhere on a road. They're rare, so whoever finds one first should grab it.</p></article>
+    <article class="feat"><h3>Recyclers at sea</h3><p>Cargo Ship and both Oil Rigs have their own recycler, so you can break down loot before you leave.</p></article>
+    <article class="feat"><h3>Recycle blueprints</h3><p>Blueprint books and pages go in the recycler too. A book gives 2 pages, and a page gives 2 fragments.</p></article>
+    <article class="feat"><h3>Backpack catches overflow</h3><p>Inventory full? Anything you pick up or farm goes into your backpack instead of falling on the ground.</p></article>
+    <article class="feat"><h3>Vote to skip night</h3><p>Type <code>/skipnight</code>. If enough players vote, the rest of the night goes 4 times as fast.</p></article>
+    <article class="feat"><h3>Stocked vending machines</h3><p>Outpost and Bandit Camp vendors carry 10 times the normal stock, so they don't sell out right after wipe.</p></article>
     <article class="feat"><h3>Custom One Grid maps</h3><p>Hand-built maps around one grid in size, made for close fights. The map changes when the server wipes.</p></article>
     <article class="feat"><h3>Vote for gamble tokens</h3><p>Vote for the server, then type <code>/claim</code> for 10 tokens. Each is worth 10 scrap at the Big Wheel, and anything you win is real scrap.</p></article>
     <article class="feat"><h3>Playtime leaderboard</h3><p>Type <code>/playtime</code> in game, or see kills, farming and the PvP heatmap on the <a href="leaderboard.html">leaderboard</a>.</p></article>
@@ -136,14 +141,52 @@
   </ol>
 </section>
 
-<section id="faq" class="block alt">
-  <div class="head"><span class="num">06</span><h2>FAQ</h2></div>
+<section id="overlay" class="block alt">
+  <div class="head"><span class="num">06</span><h2>ToxicOverlay</h2><p>Our free Windows companion app for Rust. Made for newer players, handy for everyone.</p></div>
+  <div class="ov">
+    <div class="ov-copy">
+      <p class="ov-lede">Open a crate and the useful slots get a thin colored edge. Nothing to press, and it clears when you close the crate.</p>
+      <ul class="ov-key">
+        <li><i class="k-green"></i>Keep it</li>
+        <li><i class="k-blue"></i>Keep it for recycling</li>
+        <li><i class="k-red"></i>Swap it in for your gear</li>
+        <li><i class="k-orange"></i>You're low on this ammo</li>
+      </ul>
+      <ul class="ov-list">
+        <li><b>You choose what matters.</b> Set what each item means to you, and how to sort your base boxes.</li>
+        <li><b>Your own crosshair.</b> Pick a style or use your own image. Clicks pass straight through.</li>
+        <li><b>Team goals.</b> Set what your group is farming and see who's carrying what. Sign in with a username and a 4-digit code, no email needed.</li>
+        <li><b>Works on any server.</b> It only reads the Rust window, and only while Rust is in front. On Toxic Servers you can also type <code>/overlay</code> to pair it with the server.</li>
+      </ul>
+      <div class="ov-b">
+        <a class="btn big" href="https://toxiccloud.tailefa83e.ts.net:8443/toxicoverlay/download" download>Download for Windows</a>
+        <span class="ov-meta">Free &middot; beta &middot; updates itself</span>
+      </div>
+      <p class="note">It's new, so expect rough edges and tell us about them in Discord. Windows may warn you the first time because the app isn't signed yet. Press F8 to clear the overlay at any time.</p>
+    </div>
+    <div class="ov-demo" aria-hidden="true">
+      <div class="ov-win">
+        <span class="ov-title">Loot</span>
+        <div class="ov-grid">
+          <span class="s k-green"></span><span class="s"></span><span class="s k-blue"></span>
+          <span class="s k-red"></span><span class="s k-green"></span><span class="s"></span>
+          <span class="s"></span><span class="s k-orange"></span><span class="s k-blue"></span>
+          <span class="s e"></span><span class="s e"></span><span class="s e"></span>
+        </div>
+      </div>
+      <p class="ov-cap">What a crate looks like with ToxicOverlay on</p>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="block">
+  <div class="head"><span class="num">07</span><h2>FAQ</h2></div>
   <div class="faq">
     <details><summary>How do I join?</summary><p>Press F1 in Rust, paste <code>client.connect 107.4.173.78:28015</code> and press Enter. You can also find "Toxic Servers" under the Modded tab.</p></details>
     <details><summary>Why is it in the Modded tab?</summary><p>Rust lists any server with plugins or changed rates under Modded. Gameplay is still vanilla+: no teleports, homes, remove tools or paid kits.</p></details>
     <details><summary>The map download is stuck or fails.</summary><p>Custom maps download the first time you join. Leave it running for a minute. If it fails, restart Rust and try again, or tell us in Discord.</p></details>
     <details><summary>When do blueprints wipe?</summary><p>Every Friday at 5 PM Central. Tuesday wipes only reset the map, so you keep your blueprints.</p></details>
-    <details><summary>Are there any commands?</summary><p><code>/info</code> server info &middot; <code>/wipe</code> wipe times &middot; <code>/pop</code> players online &middot; <code>/playtime</code> leaderboard &middot; <code>/kit</code> kit menu &middot; <code>/vote</code> and <code>/claim</code> vote rewards &middot; <code>/tokens</code> your gamble tokens &middot; <code>/discord</code> invite link</p></details>
+    <details><summary>Are there any commands?</summary><p><code>/info</code> server info &middot; <code>/wipe</code> wipe times &middot; <code>/pop</code> players online &middot; <code>/playtime</code> leaderboard &middot; <code>/kit</code> kit menu &middot; <code>/vote</code> and <code>/claim</code> vote rewards &middot; <code>/tokens</code> your gamble tokens &middot; <code>/skipnight</code> vote to speed up night &middot; <code>/invite name</code> add someone to your team &middot; <code>/overlay</code> pair ToxicOverlay &middot; <code>/discord</code> invite link</p></details>
   </div>
 </section>
 
